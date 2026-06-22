@@ -1,5 +1,7 @@
 import { useState } from "react";
 import DecryptAudio from "./components/decrypt";
+import EncryptAudio from "./components/encrypt";
+
 
 const GridBackground = () => (
   <svg
@@ -54,13 +56,24 @@ export default function M4AudioCipher() {
   const [hoverDecrypt, setHoverDecrypt] = useState(false);
 
 
-  if (page === "decrypt") {
-  return (
-    <DecryptAudio
-      onBack={() => setPage("home")}
-      onSwitchToEncrypt={() => setPage("encrypt")}
-    />
-  );
+ if (page === "decrypt") {
+    return (
+      <DecryptAudio
+        onBack={() => setPage("home")}
+        onSwitchToEncrypt={() => setPage("encrypt")}
+      />
+    );
+  }
+
+  if (page === "encrypt") {
+    return (
+      <EncryptAudio
+        onBack={() => setPage("home")}
+        onSwitchToDecrypt={() => setPage("decrypt")}
+      />
+    );
+
+  
 }
 
   return (
@@ -242,6 +255,7 @@ export default function M4AudioCipher() {
         {/* CTA buttons */}
         <div style={{ display: "flex", gap: "12px", alignItems: "center" }}>
           <button
+            onClick={() => setPage("encrypt")}
             onMouseEnter={() => setHoverEncrypt(true)}
             onMouseLeave={() => setHoverEncrypt(false)}
             style={{
